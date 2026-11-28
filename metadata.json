@@ -1,0 +1,6 @@
+{
+  "name": "Kira Editer",
+  "description": "Minimalist white-first code editor and localhost live preview IDE with multi-tab renameable terminal, GitHub/GitLab/Git integration, customizable keybindings, and installable Live Server & AI extensions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

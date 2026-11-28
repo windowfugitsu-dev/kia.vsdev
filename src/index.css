@@ -1,0 +1,204 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ide-bg: #ffffff;
+  --ide-surface: #f8fafc;
+  --ide-surface-alt: #f1f5f9;
+  --ide-border: #e2e8f0;
+  --ide-text: #0f172a;
+  --ide-text-muted: #64748b;
+  --ide-accent: #2563eb;
+  --ide-accent-fg: #ffffff;
+  --ide-selection: rgba(37, 99, 235, 0.16);
+  --ide-gutter: #ffffff;
+  --ide-line-active: rgba(241, 245, 249, 0.85);
+  --ide-success: #16a34a;
+  --ide-warning: #d97706;
+  --ide-error: #dc2626;
+
+  --font-display: 'Sora', 'DM Sans', -apple-system, sans-serif;
+  --font-ui: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --ide-3d-highlight: rgba(255, 255, 255, 0.85);
+  --ide-3d-shadow: rgba(15, 23, 42, 0.08);
+  --ide-3d-shadow-strong: rgba(15, 23, 42, 0.14);
+}
+
+.dark {
+  --ide-3d-highlight: rgba(255, 255, 255, 0.07);
+  --ide-3d-shadow: rgba(0, 0, 0, 0.38);
+  --ide-3d-shadow-strong: rgba(0, 0, 0, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--ide-bg);
+  color: var(--ide-text);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono,
+code,
+pre,
+kbd {
+  font-family: var(--font-mono) !important;
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D Tactile Depth Surfaces (VS Code / Spck inspired) */
+.ide-3d-bar {
+  box-shadow:
+    inset 0 1px 0 var(--ide-3d-highlight),
+    0 2px 8px var(--ide-3d-shadow);
+}
+
+.ide-3d-panel {
+  box-shadow:
+    inset 0 1px 0 var(--ide-3d-highlight),
+    0 4px 14px -2px var(--ide-3d-shadow);
+}
+
+.ide-3d-card {
+  box-shadow:
+    inset 0 1px 0 var(--ide-3d-highlight),
+    0 6px 16px -4px var(--ide-3d-shadow),
+    0 2px 0 var(--ide-border);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ide-3d-card:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 var(--ide-3d-highlight),
+    0 10px 22px -5px var(--ide-3d-shadow-strong),
+    0 2px 0 var(--ide-border);
+}
+
+.ide-3d-btn {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 2px 0 var(--ide-3d-shadow-strong),
+    0 3px 8px var(--ide-3d-shadow);
+  transition: transform 100ms ease, box-shadow 100ms ease, opacity 120ms ease;
+}
+
+.ide-3d-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 2px var(--ide-3d-shadow),
+    0 0 0 transparent;
+}
+
+.ide-3d-terminal {
+  box-shadow:
+    0 -6px 20px var(--ide-3d-shadow),
+    inset 0 1px 0 var(--ide-3d-highlight);
+}
+
+.ide-3d-terminal-well {
+  box-shadow:
+    inset 0 3px 10px var(--ide-3d-shadow),
+    inset 0 1px 2px var(--ide-3d-shadow-strong);
+}
+
+.ide-3d-tab {
+  box-shadow:
+    inset 0 1px 0 var(--ide-3d-highlight),
+    0 2px 4px var(--ide-3d-shadow);
+}
+
+/* Custom thin IDE scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ide-text-muted) 26%, transparent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--ide-text-muted) 45%, transparent);
+}
+
+/* CodeMirror sizing & synced font variable */
+.cm-editor {
+  height: 100%;
+  font-family: var(--font-mono) !important;
+  background-color: var(--ide-bg) !important;
+  color: var(--ide-text) !important;
+}
+
+.cm-scroller,
+.cm-content {
+  overflow: auto !important;
+  font-family: var(--font-mono) !important;
+}
+
+.cm-gutters {
+  background-color: var(--ide-gutter) !important;
+  color: var(--ide-text-muted) !important;
+  border-right: 1px solid var(--ide-border) !important;
+  user-select: none;
+}
+
+.cm-activeLine {
+  background-color: var(--ide-line-active) !important;
+}
+
+.cm-activeLineGutter {
+  background-color: var(--ide-line-active) !important;
+  color: var(--ide-text) !important;
+}
+
+.cm-cursor {
+  border-left-color: var(--ide-accent) !important;
+}
+
+.cm-selectionBackground {
+  background-color: var(--ide-selection) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
